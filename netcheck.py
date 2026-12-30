@@ -4,14 +4,17 @@ import platform
 def ping_host(ip):
     system = platform.system().lower()
     count_flag = "-n" if system == "windows" else "-c"
-    
     print(f"\nPinging {ip}...")
-    result = subprocess.run(
-        ["ping", count_flag, "4", ip],
-        capture_output=True,
-        text=True
-    )
-    
+    try:
+        result = subprocess.run(
+            ["ping", count_flag, "4", ip],
+            capture_output=True,
+            text=True
+        )
+    except FileNotFoundError:
+        print("Error: 'ping' command not found on this system.")
+        print("On Linux, install it with: sudo apt-get install -y iputils-ping")
+        return
     if result.returncode == 0:
         print(f"Host {ip} is ONLINE")
         print(result.stdout)
@@ -29,11 +32,9 @@ def main():
     print("Welcome to NetCheck")
     print("1. Ping a host")
     print("2. Learn MAC vs IP")
-    
     choice = input("\nChoose an option (1 or 2): ")
-    
     if choice == "1":
-        ip = input("Enter IP address to ping (e.g. 172.16.31.2): ")
+        ip = input("Enter IP address to ping (e.g. 127.0.0.1): ")
         ping_host(ip)
     elif choice == "2":
         explain_mac_vs_ip()
