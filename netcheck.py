@@ -33,9 +33,9 @@ def show_my_network_info():
     hostname = socket.gethostname()
     try:
         ip = socket.gethostbyname(hostname)
-        except:
-            ip = "could not detect"
-            mac_int =uuid.getnode()
+    except:
+        ip = "could not detect"
+    mac_int = uuid.getnode()
     mac = ':'.join(f'{(mac_int >> i) & 0xff:02x}' for i in range(40, -1, -8))
     print("\n--- My Network Info ---")
     print(f"Hostname: {hostname}")
@@ -54,8 +54,8 @@ def main():
         ping_host(ip)
     elif choice == "2":
         explain_mac_vs_ip()
-     elif choice == "3":
-         show_my_network_info()
+    elif choice == "3":
+        show_my_network_info()
     else:
         print("Invalid Choice")
 if __name__ == "__main__":
