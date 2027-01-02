@@ -1,27 +1,29 @@
-# netcheck
-A simple  Python tool for networking students to ping devices, check if hosts are online, and learn MAC vs IP addressing.
-Built in Nairobi, Kenya for Cisco and networking learners who want a practical way to test local network commmunication.
+# NetCheck
+
+A beginner-friendly Python tool for networking students learning Cisco fundamentals.
+
+Built in Kenya for students who want to practice real network commands outside Packet Tracer.
+
 ## Features
--Ping a single IP address
--Check if a host is online or offline
--Explain the difference between MAC and IP addresses
--Beginner-friendly output for lab work
-## Example 
-Pinging 172.16.31.2...
-Host is online
-Reply received from 172.16.31.2
-## Why Netcheck?
-In networking labs, student often ping devices without understanding what is happening.Netcheck makes that process clear and repeatable outside Packet Tracer.
-## Installation
-git clone https://github.com/phil563/netcheck.git
-cd netcheck
+
+- **Ping a host** - Check if an IP address is online or offline
+- **Learn MAC vs IP** - Simple explanation of MAC addresses vs IP addresses
+- **Show my IP and MAC** - Display your own hostname, IP address, and MAC address
+
+## How to Run
+
 python netcheck.py
+Then choose 1,2 or 3
+Example: Choose 1 and enter 127.0.0.1
+
 ## Roadmap
--[] Ping a range of Ips
--[] Show MAC address from ARP table
--[] Save results to a file
--[] Add a simple GUI
-## Contributing
-Contributors are Welcome. Open an issue or submit a pull request
+-Done: Ping a Host
+-Done: MAC vs IP
+-Done: Show my IP and MAC
+-Next: Ping a range of IPs
+-Next: Sava results to a file
+
 ## License
 MIT
+made by phil563 in Kenya
+
