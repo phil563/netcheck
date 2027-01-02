@@ -1,5 +1,7 @@
 import subprocess
 import platform
+import socket
+import uuid
 
 def ping_host(ip):
     system = platform.system().lower()
@@ -27,19 +29,34 @@ def explain_mac_vs_ip():
     print("MAC Address: Identifies the network card hardware (where it is locally)")
     print("On a local network, devices talk directly using MAC addresses.")
     print("Across networks, a router/gateway is needed.")
-
+def show_my_network_info():
+    hostname = socket.gethostname()
+    try:
+        ip = socket.gethostbyname(hostname)
+        except:
+            ip = "could not detect"
+            mac_int =uuid.getnode()
+    mac = ':'.join(f'{(mac_int >> i) & 0xff:02x}' for i in range(40, -1, -8))
+    print("\n--- My Network Info ---")
+    print(f"Hostname: {hostname}")
+    print(f"IP Address: {ip}")
+    print(f"MAC Address: {mac}")
+    print("\nRemember: IP can change when you join a new network.")
+    print("MAC is burned into your network card and stays the same.")
 def main():
     print("Welcome to NetCheck")
     print("1. Ping a host")
     print("2. Learn MAC vs IP")
-    choice = input("\nChoose an option (1 or 2): ")
+    print("3. Show my IP and MAC")
+    choice = input("\nChoose an option (1,2) or 3: ")
     if choice == "1":
         ip = input("Enter IP address to ping (e.g. 127.0.0.1): ")
         ping_host(ip)
     elif choice == "2":
         explain_mac_vs_ip()
+     elif choice == "3":
+         show_my_network_info()
     else:
-        print("Invalid choice")
-
+        print("Invalid Choice")
 if __name__ == "__main__":
     main()
